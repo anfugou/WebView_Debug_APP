@@ -86,10 +86,28 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) { openWebView("redirect_test.html"); }
         });
 
-        // 远程 URL
+        // 远程 URL (弹出输入框)
         findViewById(R.id.btnRemoteUrl).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) { openWebView("https://httpbin.org/html"); }
+            public void onClick(View v) {
+                final android.widget.EditText input = new android.widget.EditText(MainActivity.this);
+                input.setText("https://www.example.com");
+                input.setSelectAllOnFocus(true);
+                new androidx.appcompat.app.AlertDialog.Builder(MainActivity.this)
+                    .setTitle("输入远程 URL")
+                    .setView(input)
+                    .setPositiveButton("加载", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            String url = input.getText().toString().trim();
+                            if (!url.isEmpty()) {
+                                openWebView(url);
+                            }
+                        }
+                    })
+                    .setNegativeButton("取消", null)
+                    .show();
+            }
         });
 
         // 漏洞测试大全

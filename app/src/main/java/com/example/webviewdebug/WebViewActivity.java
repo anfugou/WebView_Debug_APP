@@ -109,8 +109,7 @@ public class WebViewActivity extends AppCompatActivity {
             if (url.startsWith("http://") || url.startsWith("https://")) {
                 webView.loadUrl(url);
             } else {
-                // 加版本号防止 WebView 使用缓存的旧版本 HTML
-                webView.loadUrl("file:///android_asset/" + url + "?v=" + System.currentTimeMillis());
+                webView.loadUrl("file:///android_asset/" + url);
             }
         } else {
             webView.loadUrl("file:///android_asset/index.html");
