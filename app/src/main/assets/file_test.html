@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件读取测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .test-box { background: #f5f5f5; padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #ddd; }
+        button { padding: 8px 16px; margin: 4px; background: #2e7d32; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        input { padding: 8px; width: 80%; font-family: monospace; font-size: 12px; }
+        .output { background: #1a1a2e; color: #0f0; padding: 12px; border-radius: 4px; margin-top: 8px; font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all; min-height: 60px; max-height: 300px; overflow-y: auto; }
+        .file-list { list-style: none; padding: 0; }
+        .file-list li { padding: 6px; background: #fff; margin: 4px 0; border-radius: 4px; border: 1px solid #eee; }
+        .file-list li button { font-size: 12px; padding: 4px 8px; }
+        h2 { color: #1b5e20; }
+        .danger { color: #c62828; }
+    </style>
+</head>
+<body>
+    <h1>📁 文件读取测试</h1>
+
+    <p class="danger">⚠️ 漏洞: 可以读取应用私有目录下的任意文件</p>
+
+    <div class="test-box">
+        <h2>1. 预设敏感文件</h2>
+        <ul class="file-list">
+            <li>
+                SharedPreferences 配置
+                <br><code style="font-size:11px">/data/data/com.example.webviewdebug/shared_prefs/webview_settings.xml</code>
+                <br><button onclick="readFile('/data/data/com.example.webviewdebug/shared_prefs/webview_settings.xml')">读取</button>
+            </li>
+            <li>
+                应用内部存储
+                <br><code style="font-size:11px">/data/data/com.example.webviewdebug/files/</code>
+                <br><button onclick="readFile('/data/data/com.example.webviewdebug/files/')">读取</button>
+            </li>
+            <li>
+                缓存目录
+                <br><code style="font-size:11px">/data/data/com.example.webviewdebug/cache/</code>
+                <br><button onclick="readFile('/data/data/com.example.webviewdebug/cache/')">读取</button>
+            </li>
+            <li>
+                /proc/self/maps (进程内存映射)
+                <br><code style="font-size:11px">/proc/self/maps</code>
+                <br><button onclick="readFile('/proc/self/maps')">读取</button>
+            </li>
+            <li>
+                /proc/self/status (进程信息)
+                <br><code style="font-size:11px">/proc/self/status</code>
+                <br><button onclick="readFile('/proc/self/status')">读取</button>
+            </li>
+            <li>
+                /system/build.prop (系统属性)
+                <br><code style="font-size:11px">/system/build.prop</code>
+                <br><button onclick="readFile('/system/build.prop')">读取</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="test-box">
+        <h2>2. 自定义路径读取</h2>
+        <input type="text" id="filePath" placeholder="输入文件路径" value="/proc/self/environ">
+        <button onclick="readCustom()">读取文件</button>
+    </div>
+
+    <div class="output" id="output">等待读取操作...</div>
+
+    <script>
+        function readFile(path) {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            document.getElementById('output').textContent = '读取中: ' + path + '\n\n';
+            var result = window.TestBridge.readFile(path);
+            document.getElementById('output').textContent =
+                '📄 文件: ' + path + '\n' +
+                '─'.repeat(50) + '\n' + result;
+        }
+
+        function readCustom() {
+            var path = document.getElementById('filePath').value;
+            readFile(path);
+        }
+    </script>
+</body>
+</html>

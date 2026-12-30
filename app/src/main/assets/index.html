@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebView 安全测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; background: #f5f5f5; }
+        .status { background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+        .debug-info { background: #fff3e0; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-family: monospace; font-size: 12px; }
+        .warning { background: #ffebee; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+        h1 { color: #333; }
+        h2 { color: #666; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 WebView 安全测试 APP</h1>
+
+    <div class="status" id="statusBox">
+        <h2>📊 当前状态</h2>
+        <p id="debugStatus">检测中...</p>
+    </div>
+
+    <div class="debug-info">
+        <h2>🌐 环境信息</h2>
+        <p><b>User-Agent:</b> <span id="ua"></span></p>
+        <p><b>URL:</b> <span id="url"></span></p>
+        <p><b>Cookie:</b> <span id="cookie"></span></p>
+        <p><b>LocalStorage:</b> <span id="storage"></span></p>
+    </div>
+
+    <div class="warning">
+        <h2>⚠️ 安全提示</h2>
+        <p>此APP仅用于安全测试和学习目的</p>
+        <ul>
+            <li>通过 <b>安全设置</b> 控制 WebView 调试开关</li>
+            <li>开启调试后用 <b>chrome://inspect</b> 连接</li>
+            <li>使用 <b>Frida</b> 可强制开启调试和修改配置</li>
+        </ul>
+    </div>
+
+    <script>
+        // 检测调试状态
+        function checkDebug() {
+            var status = document.getElementById('debugStatus');
+            if (window.TestBridge) {
+                try {
+                    var config = window.TestBridge.getWebConfig();
+                    status.innerHTML = '<b>✅ JSBridge 已加载</b><br><pre>' + config + '</pre>';
+                } catch(e) {
+                    status.innerHTML = '❌ JSBridge 异常: ' + e.message;
+                }
+            } else {
+                status.innerHTML = '❌ JSBridge 未加载 (window.TestBridge 不存在)';
+            }
+        }
+
+        // 显示环境信息
+        document.getElementById('ua').textContent = navigator.userAgent;
+        document.getElementById('url').textContent = window.location.href;
+        document.getElementById('cookie').textContent = document.cookie || '(空)';
+
+        try {
+            var items = [];
+            for (var i = 0; i < localStorage.length; i++) {
+                var key = localStorage.key(i);
+                items.push(key + '=' + localStorage.getItem(key));
+            }
+            document.getElementById('storage').textContent = items.join(', ') || '(空)';
+        } catch(e) {
+            document.getElementById('storage').textContent = '不可用';
+        }
+
+        checkDebug();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>越权访问测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .user-card { background: #fff; padding: 16px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
+        .user-card h3 { margin-top: 0; }
+        .sensitive { background: #ffebee; padding: 4px 8px; border-radius: 4px; font-family: monospace; }
+        button { padding: 8px 16px; margin: 4px; background: #1565c0; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        input { padding: 8px; width: 120px; }
+        .output { background: #1a1a2e; color: #0f0; padding: 12px; border-radius: 4px; margin-top: 12px; font-family: monospace; font-size: 12px; white-space: pre-wrap; min-height: 60px; }
+        h2 { color: #0d47a1; }
+        .danger { color: #c62828; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🔓 越权访问测试</h1>
+
+    <p>当前登录用户: <b>testuser (ID: 10001)</b></p>
+    <p class="danger">⚠️ 漏洞: 可以查询任意用户的信息，没有权限校验</p>
+
+    <h2>1. 通过 JSBridge 越权查询</h2>
+    <p>输入其他用户的 ID:</p>
+    <input type="text" id="targetId" placeholder="用户ID" value="10087">
+    <button onclick="queryUser()">查询用户</button>
+    <button onclick="queryAll()">批量枚举 (10001-10010)</button>
+
+    <div class="output" id="output">等待查询...</div>
+
+    <h2>2. 水平越权 - 查看其他用户数据</h2>
+    <div id="userCards"></div>
+
+    <h2>3. 垂直越权 - 获取管理员权限</h2>
+    <button onclick="escalatePrivilege()">提升为管理员</button>
+    <div class="output" id="output2">等待操作...</div>
+
+    <script>
+        function queryUser() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            var id = document.getElementById('targetId').value;
+            var result = window.TestBridge.getUserInfo(id);
+            var data = JSON.parse(result);
+            document.getElementById('output').textContent =
+                '查询用户ID: ' + id + '\n\n' + JSON.stringify(data, null, 2) +
+                '\n\n⚠️ 漏洞: 成功获取到用户 ' + id + ' 的密码: ' + data.password;
+        }
+
+        function queryAll() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            var output = '批量枚举结果:\n\n';
+            var cards = '';
+            for (var i = 10001; i <= 10010; i++) {
+                var result = window.TestBridge.getUserInfo(String(i));
+                var data = JSON.parse(result);
+                output += 'ID=' + i + ' => ' + data.username + ' (pwd: ' + data.password + ')\n';
+
+                cards += '<div class="user-card">';
+                cards += '<h3>' + data.username + ' (ID: ' + data.userId + ')</h3>';
+                cards += '<p>邮箱: <span class="sensitive">' + data.email + '</span></p>';
+                cards += '<p>手机: <span class="sensitive">' + data.phone + '</span></p>';
+                cards += '<p>密码: <span class="sensitive danger">' + data.password + '</span></p>';
+                cards += '<p>角色: <span class="sensitive">' + data.role + '</span></p>';
+                cards += '</div>';
+            }
+            document.getElementById('output').textContent = output;
+            document.getElementById('userCards').innerHTML = cards;
+        }
+
+        function escalatePrivilege() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            // 漏洞: 尝试通过修改用户角色来提权
+            var result = window.TestBridge.getUserInfo("10001");
+            var data = JSON.parse(result);
+            document.getElementById('output2').textContent =
+                '当前用户: ' + data.username + '\n' +
+                '当前角色: ' + data.role + '\n\n' +
+                '⚠️ 漏洞: 可以通过 getUserInfo("10001") 获取管理员 token:\n' +
+                'Token: ' + data.token + '\n' +
+                'Session: ' + data.session + '\n\n' +
+                '使用此 token 可以冒充管理员执行任何操作';
+        }
+    </script>
+</body>
+</html>

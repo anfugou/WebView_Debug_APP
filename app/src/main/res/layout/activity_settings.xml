@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="WebView 安全配置"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
+
+        <!-- WebView 调试开关 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔍 WebView 远程调试"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchWebDebug"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="开启 WebView 调试 (setWebContentsDebuggingEnabled)"
+            android:padding="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="开启后可通过 chrome://inspect 连接调试"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:paddingStart="8dp"
+            android:paddingBottom="16dp" />
+
+        <!-- JavaScript 开关 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚡ JavaScript 执行"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchJavaScript"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许 JavaScript 执行 (setJavaScriptEnabled)"
+            android:padding="8dp" />
+
+        <!-- DOM Storage -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💾 DOM Storage"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchDomStorage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许 DOM Storage (setDomStorageEnabled)"
+            android:padding="8dp" />
+
+        <!-- 文件访问 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📁 文件访问"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchFileAccess"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许文件访问 (setAllowFileAccess)"
+            android:padding="8dp" />
+
+        <Switch
+            android:id="@+id/switchUniversalFileAccess"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许 Universal File Access (setAllowUniversalAccessFromFileURLs)"
+            android:padding="8dp" />
+
+        <!-- 缓存 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🗄️ 缓存"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchCache"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许缓存 (setCacheMode)"
+            android:padding="8dp" />
+
+        <!-- Cookie -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🍪 Cookie"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchCookie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许 Cookie (setAcceptCookie)"
+            android:padding="8dp" />
+
+        <!-- 混合内容 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔀 混合内容"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/switchMixedContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="允许混合内容 (setMixedContentMode)"
+            android:padding="8dp" />
+
+        <!-- User-Agent -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌐 User-Agent"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="8dp" />
+
+        <EditText
+            android:id="@+id/etUserAgent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="自定义 User-Agent (留空使用默认)"
+            android:textSize="14sp"
+            android:padding="8dp" />
+
+        <!-- 当前配置信息 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📊 当前 WebView 信息"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="16dp" />
+
+        <TextView
+            android:id="@+id/tvWebViewInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:background="#F5F5F5"
+            android:padding="12dp"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnSaveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存设置并返回"
+            android:layout_marginTop="16dp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

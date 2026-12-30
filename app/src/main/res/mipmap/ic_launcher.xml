@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    旧版 Android (API < 26) 的后备图标
+    把背景和前景合二为一矢量图
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 圆角矩形背景 -->
+    <path
+        android:fillColor="#1a237e"
+        android:pathData="M8,2 L40,2 C43.3,2 46,4.7 46,8 L46,40 C46,43.3 43.3,46 40,46 L8,46 C4.7,46 2,43.3 2,40 L2,8 C2,4.7 4.7,2 8,2 Z" />
+
+    <!-- 渐变装饰光晕 -->
+    <path
+        android:fillColor="#0d47a1"
+        android:fillAlpha="0.5"
+        android:pathData="M2,2 L46,46 L46,2 Z" />
+
+    <!-- 盾牌外轮廓 -->
+    <path
+        android:fillColor="#00BCD4"
+        android:pathData="M24,8 L36,13 L36,23 C36,30 30,36 24,39 C18,36 12,30 12,23 L12,13 Z" />
+
+    <!-- 盾牌内部深色 -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M24,12 L33,16 L33,23 C33,28.5 29,33.5 24,36.5 C19,33.5 15,28.5 15,23 L15,16 Z" />
+
+    <!-- 终端提示符 > -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M18,20 L22,22.5 L18,25 L19.5,25 L23.5,22.5 L19.5,20 Z" />
+
+    <!-- 光标 _ -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M25,23.5 L31,23.5 L31,25 L25,25 Z" />
+
+    <!-- W 字母 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M17,27 L18.8,32 L20.5,28.5 L22.2,32 L24,28.5 L25.8,32 L27.5,28.5 L29.2,32 L31,27 L29.5,27 L28.2,30.5 L26.5,27 L24.5,27 L23.2,30.5 L21.5,27 L19.5,27 L18.2,30.5 L17,27 Z" />
+
+</vector>

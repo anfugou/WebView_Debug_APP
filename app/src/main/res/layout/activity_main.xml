@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 用户信息区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#E3F2FD"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvUserInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="用户: 未登录"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSessionInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="会话: 无"
+                android:textSize="12sp"
+                android:textColor="#666" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="退出登录"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="WebView 安全测试 APP"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvDebugStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="调试状态: 未知"
+        android:textSize="14sp"
+        android:padding="8dp"
+        android:background="#F0F0F0" />
+
+    <!-- 会话信息按钮 -->
+    <Button
+        android:id="@+id/btnSessionInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔑 查看本地会话信息 (Cookie/Token)"
+        android:layout_marginTop="8dp"
+        android:textColor="#E65100" />
+
+    <Button
+        android:id="@+id/btnXssTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="XSS 漏洞测试"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnJsBridgeTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="JSBridge 接口测试" />
+
+    <Button
+        android:id="@+id/btnPaymentTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="支付金额篡改测试" />
+
+    <Button
+        android:id="@+id/btnAuthTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="越权访问测试" />
+
+    <Button
+        android:id="@+id/btnFileTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="文件读取测试" />
+
+    <Button
+        android:id="@+id/btnRedirectTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="URL跳转漏洞测试" />
+
+    <Button
+        android:id="@+id/btnRemoteUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="加载远程URL" />
+
+    <Button
+        android:id="@+id/btnVulnGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔓 漏洞测试大全 (本APP专项)"
+        android:layout_marginTop="8dp"
+        android:textStyle="bold"
+        android:textColor="#b71c1c" />
+
+    <Button
+        android:id="@+id/btnGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📖 WebView 调试完整教程"
+        android:layout_marginTop="8dp"
+        android:textStyle="bold"
+        android:textColor="#1565C0" />
+
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="安全设置 (调试开关)"
+        android:layout_marginTop="8dp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+</ScrollView>

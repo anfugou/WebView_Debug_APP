@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSBridge 接口测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .test-box { background: #f3e5f5; padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #ce93d8; }
+        button { padding: 8px 16px; margin: 4px; font-size: 14px; background: #7b1fa2; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .output { background: #1a1a2e; color: #0f0; padding: 12px; border-radius: 4px; margin-top: 8px; font-family: monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all; min-height: 40px; }
+        input { padding: 8px; width: 60%; }
+        h2 { color: #4a148c; }
+    </style>
+</head>
+<body>
+    <h1>🔌 JSBridge 接口测试</h1>
+
+    <div class="test-box">
+        <h2>1. 获取当前用户信息 (信息泄露)</h2>
+        <button onclick="getUserInfo()">window.TestBridge.getUserInfo()</button>
+        <div class="output" id="out1">等待调用...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>2. 越权查询其他用户</h2>
+        <input type="text" id="userId" placeholder="输入用户ID, 如 10087" value="10087">
+        <button onclick="getUserById()">window.TestBridge.getUserInfo(id)</button>
+        <div class="output" id="out2">等待调用...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>3. 获取设备信息</h2>
+        <button onclick="getDeviceInfo()">window.TestBridge.getDeviceInfo()</button>
+        <div class="output" id="out3">等待调用...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>4. 获取 WebView 配置</h2>
+        <button onclick="getWebConfig()">window.TestBridge.getWebConfig()</button>
+        <div class="output" id="out4">等待调用...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>5. Base64 编解码</h2>
+        <input type="text" id="b64input" placeholder="输入文本" value="Hello WebView">
+        <button onclick="b64Encode()">编码</button>
+        <button onclick="b64Decode()">解码</button>
+        <div class="output" id="out5">等待调用...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>6. 自定义 JS 执行</h2>
+        <input type="text" id="customJs" placeholder="输入 JS 代码" value="Object.keys(window.TestBridge)">
+        <button onclick="execCustom()">执行</button>
+        <div class="output" id="out6">等待调用...</div>
+    </div>
+
+    <script>
+        function checkBridge() {
+            if (!window.TestBridge) {
+                alert('❌ TestBridge 未加载! 请确保 JSBridge 已注册');
+                return false;
+            }
+            return true;
+        }
+
+        function getUserInfo() {
+            if (!checkBridge()) return;
+            var result = window.TestBridge.getUserInfo();
+            document.getElementById('out1').textContent = JSON.stringify(JSON.parse(result), null, 2);
+        }
+
+        function getUserById() {
+            if (!checkBridge()) return;
+            var id = document.getElementById('userId').value;
+            var result = window.TestBridge.getUserInfo(id);
+            document.getElementById('out2').textContent = JSON.stringify(JSON.parse(result), null, 2);
+        }
+
+        function getDeviceInfo() {
+            if (!checkBridge()) return;
+            var result = window.TestBridge.getDeviceInfo();
+            document.getElementById('out3').textContent = JSON.stringify(JSON.parse(result), null, 2);
+        }
+
+        function getWebConfig() {
+            if (!checkBridge()) return;
+            var result = window.TestBridge.getWebConfig();
+            document.getElementById('out4').textContent = result;
+        }
+
+        function b64Encode() {
+            if (!checkBridge()) return;
+            var input = document.getElementById('b64input').value;
+            var result = window.TestBridge.base64Encode(input);
+            document.getElementById('out5').textContent = 'Base64: ' + result;
+        }
+
+        function b64Decode() {
+            if (!checkBridge()) return;
+            var input = document.getElementById('b64input').value;
+            var result = window.TestBridge.base64Decode(input);
+            document.getElementById('out5').textContent = '原文: ' + result;
+        }
+
+        function execCustom() {
+            if (!checkBridge()) return;
+            var code = document.getElementById('customJs').value;
+            try {
+                var result = eval(code);
+                document.getElementById('out6').textContent = typeof result === 'object' ?
+                    JSON.stringify(result, null, 2) : String(result);
+            } catch(e) {
+                document.getElementById('out6').textContent = '错误: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>

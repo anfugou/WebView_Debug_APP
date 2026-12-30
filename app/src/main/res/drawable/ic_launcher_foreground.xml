@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    WebViewDebugApp 图标前景
+    设计：盾牌 + 终端符号 >_ + W (WebView)
+    主题：安全测试 / 渗透测试
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 盾牌外轮廓 -->
+    <path
+        android:fillColor="#00BCD4"
+        android:pathData="M54,22 L78,32 L78,52 C78,66 66,78 54,84 C42,78 30,66 30,52 L30,32 Z" />
+
+    <!-- 盾牌内阴影 -->
+    <path
+        android:fillColor="#0097A7"
+        android:pathData="M54,26 L74,34.5 L74,52 C74,64 64,74.5 54,80 C44,74.5 34,64 34,52 L34,34.5 Z" />
+
+    <!-- 盾牌主体（深色） -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M54,30 L70,37 L70,52 C70,62 62,71 54,76 C46,71 38,62 38,52 L38,37 Z" />
+
+    <!-- 终端提示符 > -->
+    <path
+        android:fillColor="#4CAF50"
+        android:strokeWidth="0"
+        android:pathData="M43,46 L50,50 L43,54 L45,54 L52,50 L45,46 Z" />
+
+    <!-- 光标 _ -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M54,52 L64,52 L64,54.5 L54,54.5 Z" />
+
+    <!-- W 字母 (WebView) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="0"
+        android:pathData="M42,58 L45,67 L48,61 L51,67 L54,61 L57,67 L60,61 L63,67 L66,58 L63.5,58 L61.5,64 L58.5,58 L55.5,58 L52.5,64 L49.5,58 L46.5,58 L44.5,64 L42,58 Z" />
+
+</vector>

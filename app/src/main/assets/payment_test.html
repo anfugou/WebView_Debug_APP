@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付金额篡改测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; }
+        .product { background: #fff; padding: 16px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 16px; }
+        .price { font-size: 24px; color: #c62828; font-weight: bold; }
+        .original-price { text-decoration: line-through; color: #999; font-size: 14px; }
+        button { padding: 10px 20px; font-size: 16px; background: #ff6f00; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .output { background: #1a1a2e; color: #0f0; padding: 12px; border-radius: 4px; margin-top: 12px; font-family: monospace; font-size: 12px; white-space: pre-wrap; min-height: 40px; }
+        .tamper-box { background: #fff3e0; padding: 12px; border-radius: 8px; margin-top: 16px; border: 2px dashed #ff6f00; }
+        h2 { color: #e65100; }
+    </style>
+</head>
+<body>
+    <h1>💰 支付金额篡改测试</h1>
+
+    <div class="product">
+        <h2>📱 iPhone 16 Pro Max</h2>
+        <p class="original-price">原价: ¥12999.00</p>
+        <p class="price">¥9999.00</p>
+        <p>商品ID: PROD_001</p>
+        <button onclick="payNormal()">正常支付 (¥9999.00)</button>
+    </div>
+
+    <div class="product">
+        <h2>💻 MacBook Pro M4</h2>
+        <p class="original-price">原价: ¥19999.00</p>
+        <p class="price">¥15999.00</p>
+        <p>商品ID: PROD_002</p>
+        <button onclick="payNormal2()">正常支付 (¥15999.00)</button>
+    </div>
+
+    <div class="tamper-box">
+        <h2>🔧 金额篡改工具</h2>
+        <p>修改支付金额 (漏洞演示: 服务端不校验金额)</p>
+        <label>订单ID: <input type="text" id="tamperOrderId" value="ORD_001"></label><br><br>
+        <label>商品ID: <input type="text" id="tamperProductId" value="PROD_001"></label><br><br>
+        <label>篡改金额: <input type="text" id="tamperAmount" value="0.01"></label><br><br>
+        <button onclick="payTampered()" style="background:#d32f2f">💣 篡改支付</button>
+    </div>
+
+    <div class="output" id="output">等待支付操作...</div>
+
+    <script>
+        function payNormal() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            var order = {
+                orderId: "ORD_" + Date.now(),
+                amount: "9999.00",
+                productId: "PROD_001"
+            };
+            var result = window.TestBridge.pay(JSON.stringify(order));
+            document.getElementById('output').textContent =
+                '[正常支付]\n请求: ' + JSON.stringify(order, null, 2) + '\n\n响应: ' + JSON.stringify(JSON.parse(result), null, 2);
+        }
+
+        function payNormal2() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            var order = {
+                orderId: "ORD_" + Date.now(),
+                amount: "15999.00",
+                productId: "PROD_002"
+            };
+            var result = window.TestBridge.pay(JSON.stringify(order));
+            document.getElementById('output').textContent =
+                '[正常支付]\n请求: ' + JSON.stringify(order, null, 2) + '\n\n响应: ' + JSON.stringify(JSON.parse(result), null, 2);
+        }
+
+        function payTampered() {
+            if (!window.TestBridge) { alert('TestBridge 未加载'); return; }
+            var order = {
+                orderId: document.getElementById('tamperOrderId').value,
+                amount: document.getElementById('tamperAmount').value,
+                productId: document.getElementById('tamperProductId').value
+            };
+            var result = window.TestBridge.pay(JSON.stringify(order));
+            document.getElementById('output').textContent =
+                '[💣 篡改支付]\n请求: ' + JSON.stringify(order, null, 2) + '\n\n响应: ' + JSON.stringify(JSON.parse(result), null, 2) +
+                '\n\n⚠️ 漏洞: 金额 ' + order.amount + ' 被接受, 服务端未校验真实价格!';
+        }
+    </script>
+</body>
+</html>
